@@ -1,0 +1,49 @@
+Kursta kullanılacak yazılımlar ve kütüphaneler şu şekilde olacak:
+
+* Anaconda Python 2.7
+* Tensorflow
+* Keras
+* OpenAI Gym
+
+OpenAI Gym kütüphanesinin **Windows'u desteklememesi nedeniyle**, kursta bir GNU/Linux dağıtımı veya macOS (OSX 10.5+) işletim sistemi kullanmanız gerekecek. Şahsi tavsiyem (zorunlu olmamakla beraber), Ubuntu 16.04 veya türevi (Linux Mint 18.X gibi) bir dağıtım kullanmanız yönünde olur.
+
+### Anaconda Python 2.7
+
+İndirmek için, işletim sisteminize göre aşağıdaki bağlantıları kullanın:
+
+* [GNU/Linux](https://repo.continuum.io/archive/Anaconda2-5.0.1-Linux-x86_64.sh)
+* [macOS](https://repo.continuum.io/archive/Anaconda2-5.0.1-MacOSX-x86_64.sh)
+
+Ardından dosyanın bulunduğu klasörde terminal açın ve kurulumu gerçekleştirin (Örneği GNU/Linux'la yapıyorum, macOS kullanıyorsanız dosya adını değiştirin.):
+
+```bash
+$ chmod +x Anaconda2-5.0.1-Linux-x86_64.sh
+$ ./Anaconda2-5.0.1-Linux-x86_64.sh
+```
+
+Son olarak kullandığınız kabuk (shell) yazılımının ayar dosyasına, Anaconda çalıştırılabilir dosyalarının klasörünü **PATH** değişkenine ekleyen satırı yazmamız gerekecek. Klasörün "~/anaconda2/bin" yolunda olduğunu varsayıyorum, yoksa klasörün tam yolunu yazmanız lazım.
+
+Bash için:
+
+```bash
+$ echo 'export PATH=$PATH:~/anaconda2/bin' >> ~/.bashrc
+```
+
+Zsh için:
+
+```bash
+$ echo 'export PATH=$PATH:~/anaconda2/bin' >> ~/.zshrc
+```
+
+Hangi kabuğu kullandığınızı bilmiyorsanız şu komutla öğrenin:
+
+```bash
+$ echo $SHELL
+```
+
+Ardından terminali yeniden başlatın. Eğer aşağıdaki komutla, sürüm çıktısını alıyorsanız, Anaconda düzgünce kurulmuş demektir.
+
+```bash
+$ conda --version
+# Örnek çıktı -> conda 4.3.30
+```
