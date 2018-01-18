@@ -47,3 +47,54 @@ Ardından terminali yeniden başlatın. Eğer aşağıdaki komutla, sürüm çı
 $ conda --version
 # Örnek çıktı -> conda 4.3.30
 ```
+
+### Anaconda Ortamı Oluşturma
+
+Varsayılan Anaconda ortamını (environment) kullanmak yerine, kurs için ayrı bir ortam oluşturacağız. Öncelikle yüklü ortamları kontrol edelim:
+
+```bash
+$ conda env list
+```
+
+Örnek çıktı:
+
+```text
+# conda environments:
+#
+root                  *  /home/sezgind/anaconda2
+```
+
+Ardından yeni ortamımızı oluşturalım:
+
+```bash
+$ conda create --name ab2018-kurs --clone root
+```
+
+Gerekli indirmeler yapıldıktan sonra, ortamın kurulup kurulmadığını kontrol edelim:
+
+```bash
+$ conda env list
+```
+
+Örnek çıktı:
+
+```text
+# conda environments:
+#
+ab2018-kurs              /home/sezgind/anaconda2/envs/ab2018-kurs
+root                  *  /home/sezgind/anaconda2
+```
+
+**root** ortamının sağındaki yıldız (asteriks) işareti, bu ortamın şu anda etkin olduğunu belirtiyor. **ab2018-kurs** ortamına geçiş yapmak için, şu komutu verin:
+
+```bash
+$ source activate ab2018-kurs
+```
+
+Bunu yaptıktan sonra kabuk girdisinin hemen başında **(ab2018-kurs)** yazacaktır. **conda env list** komutunu tekrar verirseniz, bu sefer yıldız **ab2018-kurs** ortamının sağında olacaktır.
+
+Ortamdan çıkmak için şu komutu kullanabilirsiniz:
+
+```bash
+$ source deactivate
+```
