@@ -5,7 +5,7 @@ Kursta kullanılacak yazılımlar ve kütüphaneler şu şekilde olacak:
 * Keras
 * OpenAI Gym
 
-OpenAI Gym kütüphanesinin **Windows'u desteklememesi nedeniyle**, kursta bir GNU/Linux dağıtımı veya macOS (OSX 10.5+) işletim sistemi kullanmanız gerekecek. Şahsi tavsiyem (zorunlu olmamakla beraber), Ubuntu 16.04 veya türevi (Linux Mint 18.X gibi) bir dağıtım kullanmanız yönünde olur.
+OpenAI Gym kütüphanesinin **Windows'u desteklememesi nedeniyle**, kursta bir GNU/Linux dağıtımı veya macOS (OSX 10.5+) işletim sistemi kullanmanız gerekecek. Şahsi tavsiyem (zorunlu olmamakla beraber), Ubuntu 16.04 veya türevi (Linux Mint 18.X gibi) bir GNU/Linux dağıtımı kullanmanız yönünde olur.
 
 ### Anaconda Python 2.7
 
@@ -85,7 +85,7 @@ ab2018-kurs              /home/sezgind/anaconda2/envs/ab2018-kurs
 root                  *  /home/sezgind/anaconda2
 ```
 
-**root** ortamının sağındaki yıldız (asteriks) işareti, bu ortamın şu anda etkin olduğunu belirtiyor. **ab2018-kurs** ortamına geçiş yapmak için, şu komutu verin:
+**root** ortamının sağındaki yıldız (asteriks) işareti, bu ortamın şu anda etkin olduğunu belirtiyor. **ab2018-kurs** ortamına geçiş yapmak, yani bu ortamı etkinleştirmek, için şu komutu verin:
 
 ```bash
 $ source activate ab2018-kurs
@@ -97,4 +97,57 @@ Ortamdan çıkmak için şu komutu kullanabilirsiniz:
 
 ```bash
 $ source deactivate
+```
+
+### Tensorflow ve Keras
+
+Öncelikle eğer pasifse, **ab2018-kurs** ortamını etkinleştirin. Ardından Tensorflow ve Keras paketlerini kurmak için şu komutu verin:
+
+```bash
+$ conda install -c conda-forge keras
+```
+
+Bununla birlikte Tensorflow ve Keras paketleri kurulacak. Paketlerin kurulup kurulmadığını kontrol etmek için şu komutu verin:
+
+```bash
+$ conda list | grep 'tensorflow\|keras'
+```
+
+Örnek çıktı:
+
+```text
+keras                     2.0.9                    py27_0    conda-forge
+tensorflow                1.0.0                    py27_0    conda-forge
+```
+
+### OpenAI Gym
+
+Paket için gerekli bazı bağımlılıkları kurmanız gerekiyor. OSX için şu komutu kullanın (bilgisayarınzda yoksa **brew** kurmanız gerekiyor):
+
+```bash
+$ brew install cmake boost boost-python sdl2 swig wget
+```
+
+Ubuntu 16.04 ve türevi dağıtımlarda bağımlıkları kurmak için şu komutu kullanın:
+
+```bash
+$ sudo apt-get install -y python-numpy python-dev cmake zlib1g-dev libjpeg-dev xvfb libav-tools xorg-dev python-opengl libboost-all-dev libsdl2-dev swig
+```
+
+Ardından Gym paketini kurmak için şu komutu verin (**ab2018-kurs** ortamının etkin olduğundan emin olun):
+
+```bash
+$ pip install 'gym[all]'
+```
+
+Paketin kurulduğunu doğrulamak için şu komutu verin:
+
+```bash
+$ pip freeze | grep gym
+```
+
+Çıkan satırların en az birisinde **gym** olması gerekecek. Örnek çıktı:
+
+```text
+gym==0.9.4
 ```
