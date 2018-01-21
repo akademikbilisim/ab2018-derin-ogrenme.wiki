@@ -104,7 +104,7 @@ $ source deactivate
 Öncelikle eğer pasifse, **ab2018-kurs** ortamını etkinleştirin. Ardından Tensorflow ve Keras paketlerini kurmak için şu komutu verin:
 
 ```bash
-$ conda install -c conda-forge keras
+$ conda install -c conda-forge keras tensorflow
 ```
 
 Bununla birlikte Tensorflow ve Keras paketleri kurulacak. Paketlerin kurulup kurulmadığını kontrol etmek için şu komutu verin:
